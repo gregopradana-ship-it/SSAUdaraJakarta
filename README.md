@@ -81,8 +81,12 @@ source("SSA.R")   # a file dialog opens: choose DataUdaraJakarta.csv
 ├── SSA.R                  # SSA analysis in R (Rssa)
 ├── DataUdaraJakarta.csv   # monthly air temperature, Jul 2013 to Jun 2023
 ├── README.md              # English
-└── README.id.md           # Bahasa Indonesia
+├── README.id.md           # Bahasa Indonesia
+├── CHANGELOG.md           # Change log (English)
+└── CHANGELOG.id.md        # Change log (Bahasa Indonesia)
 ```
+
+See [`CHANGELOG.md`](CHANGELOG.md) for the commit-by-commit change history.
 
 The results live in a JavaScript object `D` inside `index.html`. Main fields: `x` (actual), `fit` (reconstruction), `fc` (forecast), `ev` (eigenvalues), `U` (eigenvectors), `lrr` (LRF coefficients), `wg` and `wi` (W-correlation matrices), `oos`, `oosf` and `res` (out-of-sample actual, forecast and residuals). To show new results, replace this object with new output from R.
 

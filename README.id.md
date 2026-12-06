@@ -81,8 +81,12 @@ source("SSA.R")   # jendela pilih file terbuka: pilih DataUdaraJakarta.csv
 ├── SSA.R                  # analisis SSA di R (Rssa)
 ├── DataUdaraJakarta.csv   # suhu udara bulanan, Jul 2013 sampai Jun 2023
 ├── README.md              # English
-└── README.id.md           # Bahasa Indonesia
+├── README.id.md           # Bahasa Indonesia
+├── CHANGELOG.md           # Catatan perubahan (English)
+└── CHANGELOG.id.md        # Catatan perubahan (Bahasa Indonesia)
 ```
+
+Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) untuk riwayat perubahan per commit.
 
 Hasil disimpan di objek JavaScript `D` di dalam `index.html`. Kolom utama: `x` (aktual), `fit` (rekonstruksi), `fc` (ramalan), `ev` (eigenvalue), `U` (eigenvector), `lrr` (koefisien LRF), `wg` dan `wi` (matriks W-correlation), `oos`, `oosf`, dan `res` (aktual, ramalan, dan residu out-sample). Untuk menampilkan hasil baru, ganti objek ini dengan keluaran baru dari R.
 
