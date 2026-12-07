@@ -6,41 +6,121 @@ Riwayat perubahan per commit beserta daftar berkas yang berubah di repositori in
 
 Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti nama
 
-## `0b5454b` · 2026-11-30 — Memperbaiki salah tik Season1 dan koma ganda pada SSA.R serta menerjemahkan komentar ke Inggris
+## Daftar Isi
 
-- **Ringkasan:** Memperbaiki penulisan variabel `Season1` dan koma ganda pada `SSA.R`, serta menerjemahkan komentar skrip ke bahasa Inggris.
-- **Berkas berubah (1):**
-  - `M` `SSA.R`
+- [2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
+- [`b5869c1` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan tautan dari README](#b5869c1-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-tautan-dari-readme)
+- [`0b5454b` · 2026-11-30 — Memperbaiki salah tik Season1 dan koma ganda pada skrip R SSA serta menerjemahkan komentar](#0b5454b-2026-11-30-memperbaiki-salah-tik-season1-dan-koma-ganda-pada-skrip-r-ssa-serta-menerjemahkan-komentar)
+- [`9f6a466` · 2026-11-27 — Mendesain ulang dashboard SSA dengan tab tahap, tema terang dan biru gelap, serta dukungan dwibahasa](#9f6a466-2026-11-27-mendesain-ulang-dashboard-ssa-dengan-tab-tahap-tema-terang-dan-biru-gelap-serta-dukungan-dwibahasa)
+- [`9710f61` · 2026-11-06 — Memperbarui struktur README dan panduan membuka dashboard](#9710f61-2026-11-06-memperbarui-struktur-readme-dan-panduan-membuka-dashboard)
+- [`05eff1a` · 2026-11-06 — Mengunggah dataset CSV suhu udara Jakarta dan skrip analisis R](#05eff1a-2026-11-06-mengunggah-dataset-csv-suhu-udara-jakarta-dan-skrip-analisis-r)
+- [`0fcca71` · 2026-11-06 — Membuat README awal](#0fcca71-2026-11-06-membuat-readme-awal)
+- [`1cb4ee7` · 2026-11-06 — Mengunggah dashboard HTML interaktif awal](#1cb4ee7-2026-11-06-mengunggah-dashboard-html-interaktif-awal)
 
-## `9f6a466` · 2026-11-27 — Mendesain ulang dashboard SSA dengan tab per tahap, tema terang/biru gelap, pengalih ID/EN, dan README dwibahasa
+---
 
-- **Ringkasan:** Mendesain ulang `index.html` menjadi dashboard SSA interaktif per tahap dengan tema terang/gelap dan pengalih ID/EN, memperbarui `README.md`, serta menambahkan `README.id.md`.
-- **Berkas berubah (3):**
-  - `A` `README.id.md`
-  - `M` `README.md`
-  - `M` `index.html`
+## 2026-12-07: Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan
 
-## `9710f61` · 2026-11-06 — Memperbarui struktur README dan panduan membuka dashboard
+Menyatukan pengalih bahasa `ID / EN` dan tombol tema bulan/matahari melingkar beranimasi ke dalam kapsul `.control-pill` frosted di `index.html`, serta memperbarui kedua catatan perubahan dengan daftar isi interaktif dan anotasi berkas.
 
-- **Ringkasan:** Menyederhanakan `README.md` menjadi panduan membuka dan membaca berkas HTML dashboard yang tertanam.
-- **Berkas berubah (1):**
-  - `M` `README.md`
+### Ringkasan perubahan
 
-## `05eff1a` · 2026-11-06 — Mengunggah dataset CSV suhu udara Jakarta dan skrip analisis R
+- **Kapsul kontrol frosted terpadu (`index.html`):** Mengganti dua kotak `.lang` terpisah di dalam `.tools` menjadi `.control-pill` membulat yang memuat tombol segmen `.seg` (`ID` / `EN`) dan tombol tema melingkar `.theme-btn` dengan animasi rotasi ikon bulan/matahari, efek riak, gaya tema terang/biru gelap, serta dukungan `prefers-reduced-motion`.
+- **Pembaruan catatan perubahan dwibahasa (`CHANGELOG.md`, `CHANGELOG.id.md`):** Menambahkan tautan Daftar Isi interaktif, ringkasan naratif, poin `Ringkasan perubahan`, dan keterangan singkat pada setiap berkas yang berubah.
 
-- **Ringkasan:** Mengunggah `DataUdaraJakarta.csv` (120 observasi bulanan, Jul 2013 – Jun 2023) dan skrip R Singular Spectrum Analysis (`SSA.R`).
-- **Berkas berubah (2):**
-  - `A` `DataUdaraJakarta.csv`
-  - `A` `SSA.R`
+### Berkas berubah (3)
 
-## `0fcca71` · 2026-11-06 — Membuat README.md awal
+- `M` `CHANGELOG.id.md` — Memperbarui catatan perubahan Indonesia dengan Daftar Isi, ringkasan naratif, dan penjelasan per berkas
+- `M` `CHANGELOG.md` — Memperbarui catatan perubahan Inggris dengan Table of Contents, ringkasan naratif, dan penjelasan per berkas
+- `M` `index.html` — Menggabungkan pengalih `ID / EN` dan tombol tema bulan/matahari beranimasi ke dalam `.control-pill`
 
-- **Ringkasan:** Menambahkan `README.md` awal yang mendokumentasikan proyek peramalan suhu udara Jakarta dengan SSA.
-- **Berkas berubah (1):**
-  - `A` `README.md`
+---
 
-## `1cb4ee7` · 2026-11-06 — Mengunggah dashboard HTML interaktif awal
+## `b5869c1` (2026-12-06): Menambahkan catatan perubahan dwibahasa per commit dan tautan dari README
 
-- **Ringkasan:** Mengunggah dashboard `index.html` awal yang menampilkan hasil analisis SSA.
-- **Berkas berubah (1):**
-  - `A` `index.html`
+Membuat `CHANGELOG.md` dan `CHANGELOG.id.md` untuk mendokumentasikan keenam commit sebelumnya dan menautkannya dari kedua berkas README.
+
+### Ringkasan perubahan
+
+- **Catatan perubahan dwibahasa (`CHANGELOG.md`, `CHANGELOG.id.md`):** Mencatat riwayat commit repositori secara kronologis beserta daftar berkas berstatus `A`/`M`/`D`/`R` dalam bahasa Inggris dan Indonesia.
+- **Integrasi README (`README.md`, `README.id.md`):** Menambahkan tautan catatan perubahan serta entri struktur repositori di kedua README.
+
+### Berkas berubah (4)
+
+- `A` `CHANGELOG.id.md` — Membuat catatan perubahan awal per commit berbahasa Indonesia
+- `A` `CHANGELOG.md` — Membuat catatan perubahan awal per commit berbahasa Inggris
+- `M` `README.id.md` — Menautkan `CHANGELOG.id.md` dari README Indonesia
+- `M` `README.md` — Menautkan `CHANGELOG.md` dari README Inggris
+
+---
+
+## `0b5454b` (2026-11-30): Memperbaiki salah tik Season1 dan koma ganda pada skrip R SSA serta menerjemahkan komentar
+
+Memperbaiki kesalahan ketik nama variabel `Season1` dan koma ganda pada `SSA.R`, serta menerjemahkan komentar internal skrip dari bahasa Indonesia ke bahasa Inggris.
+
+### Berkas berubah (1)
+
+- `M` `SSA.R` — Memperbaiki salah tik `Season1`, menghapus koma ganda, dan menerjemahkan komentar ke bahasa Inggris
+
+---
+
+## `9f6a466` (2026-11-27): Mendesain ulang dashboard SSA dengan tab tahap, tema terang dan biru gelap, serta dukungan dwibahasa
+
+Mendesain ulang `index.html` menjadi dashboard Singular Spectrum Analysis interaktif per tahap dengan tema terang dan biru gelap serta pengalih bahasa `ID / EN`, sekaligus memperbarui `README.md` dan menambahkan `README.id.md`.
+
+### Ringkasan perubahan
+
+- **Dashboard interaktif per tahap (`index.html`):** Membangun enam tab tahap (1 Embedding, 2 SVD, 3 Pengelompokan, 4 Diagonal averaging, Peramalan, Akurasi) dengan grafik Chart.js, pemilih eigenvektor 1D/2D, navigasi keyboard, tema terang/biru gelap, dan terjemahan `ID / EN`.
+- **Dokumentasi dwibahasa (`README.md`, `README.id.md`):** Memperbarui `README.md` dengan temuan utama, panduan membaca dashboard, dan langkah reproduksi R, serta menambahkan `README.id.md`.
+
+### Berkas berubah (3)
+
+- `A` `README.id.md` — Membuat dokumentasi lengkap berbahasa Indonesia tentang temuan SSA, tab tahap, dan reproduksi R
+- `M` `README.md` — Memperbarui README Inggris dengan temuan utama, panduan dashboard per tahap, dan tautan bahasa Indonesia
+- `M` `index.html` — Mendesain ulang dashboard dengan enam tab tahap SSA, tema terang/biru gelap, dan pengalih `ID / EN`
+
+---
+
+## `9710f61` (2026-11-06): Memperbarui struktur README dan panduan membuka dashboard
+
+Menyederhanakan `README.md` agar berfokus pada cara membuka dan membaca berkas HTML dashboard SSA yang tertanam.
+
+### Berkas berubah (1)
+
+- `M` `README.md` — Menyederhanakan panduan di README untuk membuka dan membaca dashboard HTML
+
+---
+
+## `05eff1a` (2026-11-06): Mengunggah dataset CSV suhu udara Jakarta dan skrip analisis R
+
+Mengunggah dataset suhu udara bulanan Jakarta selama 120 bulan (`DataUdaraJakarta.csv`, Juli 2013 – Juni 2023) dan skrip R Singular Spectrum Analysis (`SSA.R`) menggunakan paket `Rssa`.
+
+### Ringkasan perubahan
+
+- **Dataset suhu bulanan (`DataUdaraJakarta.csv`):** Menambahkan 120 observasi bulanan suhu udara Jakarta periode Juli 2013 hingga Juni 2023.
+- **Skrip analisis R SSA (`SSA.R`):** Menambahkan skrip `Rssa` untuk embedding (`L = 48`), SVD, pengelompokan (`Trend`, `Season1`–`Season3`), diagonal averaging, peramalan LRF, dan evaluasi akurasi MAD/MSE/MAPE out-of-sample.
+
+### Berkas berubah (2)
+
+- `A` `DataUdaraJakarta.csv` — Menambahkan dataset CSV suhu udara Jakarta 120 bulan (Jul 2013 – Jun 2023)
+- `A` `SSA.R` — Menambahkan skrip R untuk dekomposisi `Rssa`, rekonstruksi, dan peramalan LRF 12 bulan
+
+---
+
+## `0fcca71` (2026-11-06): Membuat README awal
+
+Membuat berkas `README.md` awal yang mendokumentasikan proyek peramalan suhu udara Jakarta menggunakan Singular Spectrum Analysis.
+
+### Berkas berubah (1)
+
+- `A` `README.md` — Membuat README proyek versi awal
+
+---
+
+## `1cb4ee7` (2026-11-06): Mengunggah dashboard HTML interaktif awal
+
+Mengunggah dashboard `index.html` versi awal yang menampilkan hasil analisis SSA suhu udara Jakarta.
+
+### Berkas berubah (1)
+
+- `A` `index.html` — Mengunggah dashboard HTML interaktif versi awal

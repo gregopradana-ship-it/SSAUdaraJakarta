@@ -6,41 +6,121 @@ Commit-by-commit change history and modified files in this repository (newest fi
 
 Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
-## `0b5454b` · 2026-11-30 — Fix Season1 variable typo and double comma in SSA.R, translate comments to English
+## Contents
 
-- **Summary:** Fixed the `Season1` variable typo and an extra comma in `SSA.R`, and translated internal script comments to English.
-- **Changed files (1):**
-  - `M` `SSA.R`
+- [2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
+- [`b5869c1` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#b5869c1-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
+- [`0b5454b` · 2026-11-30 — Fix Season1 typo and double comma in SSA R script and translate comments](#0b5454b-2026-11-30-fix-season1-typo-and-double-comma-in-ssa-r-script-and-translate-comments)
+- [`9f6a466` · 2026-11-27 — Redesign SSA dashboard with stage tabs, light and dark blue themes, and bilingual support](#9f6a466-2026-11-27-redesign-ssa-dashboard-with-stage-tabs-light-and-dark-blue-themes-and-bilingual-support)
+- [`9710f61` · 2026-11-06 — Update README structure and opening guide](#9710f61-2026-11-06-update-readme-structure-and-opening-guide)
+- [`05eff1a` · 2026-11-06 — Upload Jakarta air temperature CSV and R analysis script](#05eff1a-2026-11-06-upload-jakarta-air-temperature-csv-and-r-analysis-script)
+- [`0fcca71` · 2026-11-06 — Create initial README](#0fcca71-2026-11-06-create-initial-readme)
+- [`1cb4ee7` · 2026-11-06 — Upload initial interactive HTML dashboard](#1cb4ee7-2026-11-06-upload-initial-interactive-html-dashboard)
 
-## `9f6a466` · 2026-11-27 — Redesign SSA dashboard with stage tabs, light/dark blue themes, ID/EN switch, and bilingual README
+---
 
-- **Summary:** Redesigned `index.html` into a stage-by-stage interactive SSA dashboard with light/dark themes and an ID/EN switch, updated `README.md`, and added `README.id.md`.
-- **Changed files (3):**
-  - `A` `README.id.md`
-  - `M` `README.md`
-  - `M` `index.html`
+## 2026-12-07: Combine language and theme controls in frosted pill and overhaul changelogs
 
-## `9710f61` · 2026-11-06 — Update README structure and opening guide
+Unified the `ID / EN` language switcher and circular animated moon/sun theme toggle inside a frosted `.control-pill` in `index.html`, and overhauled both changelogs with clickable navigation and annotated file lists.
 
-- **Summary:** Simplified `README.md` around how to open and read the embedded dashboard HTML file.
-- **Changed files (1):**
-  - `M` `README.md`
+### What changed
 
-## `05eff1a` · 2026-11-06 — Upload Jakarta air temperature CSV and R analysis script
+- **Unified frosted control pill (`index.html`):** Replaced the separate rectangular `.lang` groups inside `.tools` with a rounded frosted `.control-pill` containing `.seg` (`ID` / `EN` buttons) and a circular `.theme-btn` with rotating moon/sun SVG icons, ripple animation, light/dark blue theme styling, and `prefers-reduced-motion` support.
+- **Bilingual changelog overhaul (`CHANGELOG.md`, `CHANGELOG.id.md`):** Added clickable Table of Contents navigation, narrative commit summaries, `What changed` / `Ringkasan perubahan` breakdowns, and concise explanations for every changed file.
 
-- **Summary:** Uploaded `DataUdaraJakarta.csv` (120 monthly observations, Jul 2013 – Jun 2023) and the R Singular Spectrum Analysis script (`SSA.R`).
-- **Changed files (2):**
-  - `A` `DataUdaraJakarta.csv`
-  - `A` `SSA.R`
+### Changed files (3)
 
-## `0fcca71` · 2026-11-06 — Create initial README.md
+- `M` `CHANGELOG.id.md` — Overhauled Indonesian changelog with Table of Contents, narrative summaries, and per-file annotations
+- `M` `CHANGELOG.md` — Overhauled English changelog with Table of Contents, narrative summaries, and per-file annotations
+- `M` `index.html` — Combined `ID / EN` switcher and animated circular moon/sun theme toggle inside `.control-pill`
 
-- **Summary:** Added initial `README.md` documenting the Jakarta air temperature SSA forecasting project.
-- **Changed files (1):**
-  - `A` `README.md`
+---
 
-## `1cb4ee7` · 2026-11-06 — Upload initial interactive HTML dashboard
+## `b5869c1` (2026-12-06): Add bilingual per-commit changelogs and link from READMEs
 
-- **Summary:** Uploaded the initial `index.html` dashboard displaying SSA outputs.
-- **Changed files (1):**
-  - `A` `index.html`
+Created `CHANGELOG.md` and `CHANGELOG.id.md` documenting the six prior commits and linked them from both README files.
+
+### What changed
+
+- **Bilingual changelogs (`CHANGELOG.md`, `CHANGELOG.id.md`):** Recorded the repository's commit history chronologically with status-tagged file lists in English and Indonesian.
+- **README integration (`README.md`, `README.id.md`):** Added changelog links and repository tree entries to both READMEs.
+
+### Changed files (4)
+
+- `A` `CHANGELOG.id.md` — Created initial per-commit Indonesian changelog
+- `A` `CHANGELOG.md` — Created initial per-commit English changelog
+- `M` `README.id.md` — Linked `CHANGELOG.id.md` from Indonesian README
+- `M` `README.md` — Linked `CHANGELOG.md` from English README
+
+---
+
+## `0b5454b` (2026-11-30): Fix Season1 typo and double comma in SSA R script and translate comments
+
+Fixed a `Season1` variable typo and a double comma syntax error in `SSA.R`, and translated the script's internal comments from Indonesian to English.
+
+### Changed files (1)
+
+- `M` `SSA.R` — Corrected `Season1` typo, removed double comma, and translated comments to English
+
+---
+
+## `9f6a466` (2026-11-27): Redesign SSA dashboard with stage tabs, light and dark blue themes, and bilingual support
+
+Redesigned `index.html` into a stage-by-stage interactive Singular Spectrum Analysis dashboard with light and dark blue themes and an `ID / EN` language switcher, while updating `README.md` and adding `README.id.md`.
+
+### What changed
+
+- **Stage-based interactive dashboard (`index.html`):** Built six stage tabs (1 Embedding, 2 SVD, 3 Grouping, 4 Diagonal averaging, Forecast, Accuracy) with Chart.js visualizations, 1D/2D eigenvector selectors, hash routing, keyboard navigation, light/dark blue themes, and `ID / EN` translation.
+- **Bilingual documentation (`README.md`, `README.id.md`):** Updated `README.md` with key findings, dashboard reading guide, and R reproduction steps, and added `README.id.md`.
+
+### Changed files (3)
+
+- `A` `README.id.md` — Created full Indonesian documentation covering SSA findings, stage tabs, and R reproduction
+- `M` `README.md` — Updated English README with key findings, stage-by-stage dashboard guide, and Indonesian link
+- `M` `index.html` — Redesigned dashboard around six SSA stage tabs, light/dark blue themes, and `ID / EN` toggle
+
+---
+
+## `9710f61` (2026-11-06): Update README structure and opening guide
+
+Simplified `README.md` to focus on how to open and read the embedded HTML SSA dashboard.
+
+### Changed files (1)
+
+- `M` `README.md` — Streamlined README instructions for opening and reading the HTML dashboard
+
+---
+
+## `05eff1a` (2026-11-06): Upload Jakarta air temperature CSV and R analysis script
+
+Uploaded the 120-month Jakarta air temperature dataset (`DataUdaraJakarta.csv`, July 2013 – June 2023) and the R Singular Spectrum Analysis script (`SSA.R`) built with `Rssa`.
+
+### What changed
+
+- **Monthly temperature dataset (`DataUdaraJakarta.csv`):** Added 120 monthly air temperature observations for Jakarta spanning July 2013 to June 2023.
+- **R SSA pipeline (`SSA.R`):** Added the `Rssa` script performing embedding (`L = 48`), SVD, component grouping (`Trend`, `Season1`–`Season3`), diagonal averaging, LRF forecasting, and out-of-sample MAD/MSE/MAPE evaluation.
+
+### Changed files (2)
+
+- `A` `DataUdaraJakarta.csv` — Added 120-month Jakarta air temperature CSV dataset (Jul 2013 – Jun 2023)
+- `A` `SSA.R` — Added R script running `Rssa` decomposition, reconstruction, and 12-month LRF forecasting
+
+---
+
+## `0fcca71` (2026-11-06): Create initial README
+
+Created the initial `README.md` introducing the Jakarta air temperature Singular Spectrum Analysis forecasting project.
+
+### Changed files (1)
+
+- `A` `README.md` — Created initial project README
+
+---
+
+## `1cb4ee7` (2026-11-06): Upload initial interactive HTML dashboard
+
+Uploaded the initial `index.html` dashboard displaying the Jakarta air temperature SSA results.
+
+### Changed files (1)
+
+- `A` `index.html` — Uploaded initial interactive HTML dashboard
