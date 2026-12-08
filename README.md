@@ -32,6 +32,7 @@ The analysis is computed in R with the [Rssa](https://cran.r-project.org/package
 The page opens with a summary, then a tab bar for the SSA stages.
 
 **Summary (top of the page)**
+- The stripe band under the title: one stripe per month from Jul 2013 to Jun 2023, blue for the coolest months, sand for the middle, red for the warmest. Hover a stripe to read the month and its temperature.
 - The figures row: **Observations**, **In-sample / out-of-sample**, **Window L / K**, **Out-of-sample MAPE**, **MAD (°C)**, **MSE**, **Trend variance**.
 - **Actual, reconstruction, and 12-month forecast**: grey is the observed temperature, blue the SSA reconstruction, the dashed orange line the forecast.
 - **Key findings**: the same points as above, computed from the embedded results.

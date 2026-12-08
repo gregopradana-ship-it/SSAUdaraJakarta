@@ -32,6 +32,7 @@ Analisis dihitung di R dengan paket [Rssa](https://cran.r-project.org/package=Rs
 Halaman dibuka dengan ringkasan, lalu deretan tab untuk tiap tahap SSA.
 
 **Ringkasan (bagian atas halaman)**
+- Pita garis di bawah judul: satu garis per bulan dari Jul 2013 sampai Jun 2023, biru untuk bulan paling sejuk, krem untuk tengah, merah untuk paling hangat. Arahkan kursor ke garis untuk membaca bulan dan suhunya.
 - Baris angka: **Total observasi**, **In-sample / out-sample**, **Window L / K**, **MAPE out-sample**, **MAD (°C)**, **MSE**, **Varians trend**.
 - **Aktual, rekonstruksi, dan ramalan 12 bulan**: abu-abu adalah suhu teramati, biru rekonstruksi SSA, garis oranye putus-putus ramalan.
 - **Temuan utama**: poin yang sama dengan di atas, dihitung dari hasil yang ditanam di halaman.

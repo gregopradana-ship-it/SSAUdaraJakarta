@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
+- [2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
+- [`5d4d6ef` · 2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#5d4d6ef-2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
 - [`b5869c1` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#b5869c1-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`0b5454b` · 2026-11-30 — Fix Season1 typo and double comma in SSA R script and translate comments](#0b5454b-2026-11-30-fix-season1-typo-and-double-comma-in-ssa-r-script-and-translate-comments)
 - [`9f6a466` · 2026-11-27 — Redesign SSA dashboard with stage tabs, light and dark blue themes, and bilingual support](#9f6a466-2026-11-27-redesign-ssa-dashboard-with-stage-tabs-light-and-dark-blue-themes-and-bilingual-support)
@@ -19,7 +20,32 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-07: Combine language and theme controls in frosted pill and overhaul changelogs
+## 2026-12-08: Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon
+
+Fixed two bugs that hid content (the page jumped to the tab bar on load, and a failed Chart.js download blanked the whole page), added a warming-stripes band built from the 120 monthly temperatures, and gave the page its own cursor and favicon.
+
+### What changed
+
+- **Load jump (`index.html`):** the initial tab call wrote `#embedding` into the URL, and Chrome scrolled to that fragment when loading finished; the first call no longer touches the URL.
+- **Chart.js fallback (`index.html`):** without Chart.js the script stopped at `Chart is not defined`; KPIs, tables and findings now render and each chart box explains that the chart could not load.
+- **Warming stripes (`index.html`):** one stripe per month under the title on a diverging blue, sand, red scale; hovering a stripe shows the month and °C.
+- **Keyboard (`index.html`):** Esc closes open dropdown menus and returns focus to their summary; Home and End jump to the first and last tab.
+- **Custom cursor (`index.html`):** SVG data-URI cursor with a hover variant for links and buttons; text fields keep the text cursor and touch screens never show it.
+- **Favicon (`favicon.svg`):** new stripes icon; the page previously had none (404).
+- **Docs (`README.md`, `README.id.md`):** the summary section describes the stripe band.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.md` — Backfilled the previous commit hash and added this entry
+- `M` `CHANGELOG.id.md` — Backfilled the previous commit hash and added this entry (Indonesian)
+- `A` `favicon.svg` — Warming-stripes favicon
+- `M` `index.html` — Load-jump fix, Chart.js fallback, stripes, Esc and Home/End keys, cursor, favicon link
+- `M` `README.id.md` — Describes the stripe band
+- `M` `README.md` — Describes the stripe band
+
+---
+
+## `5d4d6ef` (2026-12-07): Combine language and theme controls in frosted pill and overhaul changelogs
 
 Unified the `ID / EN` language switcher and circular animated moon/sun theme toggle inside a frosted `.control-pill` in `index.html`, and overhauled both changelogs with clickable navigation and annotated file lists.
 

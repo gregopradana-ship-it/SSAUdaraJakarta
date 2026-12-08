@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
+- [2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
+- [`5d4d6ef` · 2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#5d4d6ef-2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
 - [`b5869c1` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan tautan dari README](#b5869c1-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-tautan-dari-readme)
 - [`0b5454b` · 2026-11-30 — Memperbaiki salah tik Season1 dan koma ganda pada skrip R SSA serta menerjemahkan komentar](#0b5454b-2026-11-30-memperbaiki-salah-tik-season1-dan-koma-ganda-pada-skrip-r-ssa-serta-menerjemahkan-komentar)
 - [`9f6a466` · 2026-11-27 — Mendesain ulang dashboard SSA dengan tab tahap, tema terang dan biru gelap, serta dukungan dwibahasa](#9f6a466-2026-11-27-mendesain-ulang-dashboard-ssa-dengan-tab-tahap-tema-terang-dan-biru-gelap-serta-dukungan-dwibahasa)
@@ -19,7 +20,32 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-07: Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan
+## 2026-12-08: Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon
+
+Memperbaiki dua bug yang menyembunyikan isi (halaman melompat ke bar tab saat dimuat, dan unduhan Chart.js yang gagal mengosongkan seluruh halaman), menambahkan pita garis pemanasan dari 120 suhu bulanan, dan memberi halaman kursor serta favicon sendiri.
+
+### Ringkasan perubahan
+
+- **Lompatan saat memuat (`index.html`):** pemanggilan tab pertama menulis `#embedding` ke URL, lalu Chrome menggulir ke fragmen itu saat pemuatan selesai; pemanggilan pertama tidak lagi mengubah URL.
+- **Cadangan Chart.js (`index.html`):** tanpa Chart.js skrip berhenti di `Chart is not defined`; KPI, tabel, dan temuan kini tetap tampil dan tiap kotak grafik menjelaskan bahwa grafik gagal dimuat.
+- **Garis pemanasan (`index.html`):** satu garis per bulan di bawah judul dengan skala divergen biru, krem, merah; mengarahkan kursor ke garis menampilkan bulan dan °C.
+- **Keyboard (`index.html`):** Esc menutup menu dropdown yang terbuka dan mengembalikan fokus; Home dan End lompat ke tab pertama dan terakhir.
+- **Kursor kustom (`index.html`):** kursor SVG data-URI dengan varian hover untuk tautan dan tombol; kolom teks tetap memakai kursor teks dan layar sentuh tidak menampilkannya.
+- **Favicon (`favicon.svg`):** ikon garis baru; sebelumnya halaman tidak punya favicon (404).
+- **Dokumen (`README.md`, `README.id.md`):** bagian ringkasan menjelaskan pita garis.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini
+- `M` `CHANGELOG.id.md` — Mengisi hash commit sebelumnya dan menambahkan entri ini (bahasa Indonesia)
+- `A` `favicon.svg` — Favicon garis pemanasan
+- `M` `index.html` — Perbaikan lompatan, cadangan Chart.js, garis, tombol Esc dan Home/End, kursor, tautan favicon
+- `M` `README.id.md` — Menjelaskan pita garis
+- `M` `README.md` — Menjelaskan pita garis
+
+---
+
+## `5d4d6ef` (2026-12-07): Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan
 
 Menyatukan pengalih bahasa `ID / EN` dan tombol tema bulan/matahari melingkar beranimasi ke dalam kapsul `.control-pill` frosted di `index.html`, serta memperbarui kedua catatan perubahan dengan daftar isi interaktif dan anotasi berkas.
 
