@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
+- [2026-12-12: Match SSA recurrences to their training periods](#2026-12-12-match-ssa-recurrences-to-their-training-periods)
+- [`60ff873` · 2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#60ff873-2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
 - [`5d4d6ef` · 2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#5d4d6ef-2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
 - [`b5869c1` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#b5869c1-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
 - [`0b5454b` · 2026-11-30 — Fix Season1 typo and double comma in SSA R script and translate comments](#0b5454b-2026-11-30-fix-season1-typo-and-double-comma-in-ssa-r-script-and-translate-comments)
@@ -20,7 +21,26 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-08: Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon
+## 2026-12-12: Match SSA recurrences to their training periods
+
+Each group uses its own reconstructed history. The forecast comparison uses a common 24-month holdout.
+
+### What changed
+
+- **Method (`SSA.R`)** Calculate four group contributions for both fits and verify their sum against Rssa.
+- **Interpretation (`README.md`)** Compare bias and absolute errors and explain uncentered energy.
+- **Accuracy wording (`README.md`, `index.html`)** No longer calls the SSA accuracy good. The first key finding and the dashboard summary state that both baselines have lower errors.
+
+### Changed files (6)
+
+- `M` `CHANGELOG.id.md` — Record this revision and link the preceding commit.
+- `M` `CHANGELOG.md` — Record this revision and link the preceding commit.
+- `M` `README.id.md` — Compare bias and absolute errors and explain uncentered energy.
+- `M` `README.md` — Compare bias and absolute errors and explain uncentered energy.
+- `M` `SSA.R` — Calculate four group contributions for both fits and verify their sum against Rssa.
+- `M` `index.html` — Show matched coefficients and histories by period and group.
+
+## `60ff873` (2026-12-08): Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon
 
 Fixed two bugs that hid content (the page jumped to the tab bar on load, and a failed Chart.js download blanked the whole page), added a warming-stripes band built from the 120 monthly temperatures, and gave the page its own cursor and favicon.
 

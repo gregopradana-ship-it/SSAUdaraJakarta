@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
+- [2026-12-12: Mencocokkan koefisien SSA dengan periode latih](#2026-12-12-mencocokkan-koefisien-ssa-dengan-periode-latih)
+- [`60ff873` · 2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#60ff873-2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
 - [`5d4d6ef` · 2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#5d4d6ef-2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
 - [`b5869c1` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan tautan dari README](#b5869c1-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-tautan-dari-readme)
 - [`0b5454b` · 2026-11-30 — Memperbaiki salah tik Season1 dan koma ganda pada skrip R SSA serta menerjemahkan komentar](#0b5454b-2026-11-30-memperbaiki-salah-tik-season1-dan-koma-ganda-pada-skrip-r-ssa-serta-menerjemahkan-komentar)
@@ -20,7 +21,26 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-08: Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon
+## 2026-12-12: Mencocokkan koefisien SSA dengan periode latih
+
+Setiap grup memakai riwayat rekonstruksinya sendiri. Ketiga metode dinilai pada 24 bulan uji yang sama.
+
+### Ringkasan perubahan
+
+- **Metode (`SSA.R`)** Menghitung empat kontribusi per periode latih dan mencocokkan hasilnya dengan Rssa.
+- **Interpretasi (`README.id.md`)** Membandingkan bias dan galat absolut serta menjelaskan energi tanpa pemusatan.
+- **Kata akurasi (`README.id.md`, `index.html`)** Akurasi SSA tidak lagi disebut baik. Temuan pertama dan ringkasan dashboard menyebut kedua pembanding memberi galat lebih kecil.
+
+### Berkas berubah (6)
+
+- `M` `CHANGELOG.id.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `README.id.md` — Membandingkan bias dan galat absolut serta menjelaskan energi tanpa pemusatan.
+- `M` `README.md` — Membandingkan bias dan galat absolut serta menjelaskan energi tanpa pemusatan.
+- `M` `SSA.R` — Menghitung empat kontribusi per periode latih dan mencocokkan hasilnya dengan Rssa.
+- `M` `index.html` — Menampilkan koefisien dan deret menurut grup dan periode.
+
+## `60ff873` (2026-12-08): Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon
 
 Memperbaiki dua bug yang menyembunyikan isi (halaman melompat ke bar tab saat dimuat, dan unduhan Chart.js yang gagal mengosongkan seluruh halaman), menambahkan pita garis pemanasan dari 120 suhu bulanan, dan memberi halaman kursor serta favicon sendiri.
 

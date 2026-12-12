@@ -8,8 +8,16 @@ Dashboard interaktif yang menguraikan dan meramalkan suhu udara bulanan Jakarta 
 
 ## Temuan utama
 
-- **Akurasi pada data uji baik.** Model dibangun dari 96 bulan pertama dan diuji pada 24 bulan terakhir (Jul 2021 sampai Jun 2023): MAPE 3,33%, MAD 0,888 °C, MSE 1,251.
-- **Deret ini hampir seluruhnya trend.** Eigenvalue pertama (trend) menjelaskan sekitar 99,95% varians. Tiap pasangan musiman menjelaskan kurang dari 0,03%.
+- **Dua pembanding sederhana lebih akurat daripada SSA pada bulan uji.** Model dibangun dari 96 bulan pertama dan diuji pada 24 bulan terakhir (Jul 2021 sampai Jun 2023). SSA menghasilkan MAPE 3,33%, MAD 0,888 °C, dan MSE 1,251. Mengulang 12 bulan latih terakhir dan merata-ratakan tiap bulan kalender sama-sama memberi galat lebih kecil. Ketiga metode hanya memakai bulan 1–96, dan bias dihitung dari aktual dikurangi ramalan:
+
+| Metode | Bias (°C) | MAD (°C) | MAPE |
+|---|---:|---:|---:|
+| SSA | −0,824 | 0,888 | 3,33% |
+| Ulangi 12 bulan terakhir | −0,156 | 0,449 | 1,68% |
+| Rerata per bulan kalender | −0,111 | 0,357 | 1,34% |
+
+- **Energi, bukan varians.** Nilai eigen pertama mewakili 99,95% energi **matriks lintasan tanpa pemusatan**, yang sebagian besar berasal dari level suhu sekitar 27 °C. Jika deret latih dipusatkan, porsinya menjadi 19,33%.
+
 - **Grup terpisah dengan bersih.** W-correlation terbesar antar grup sekitar 0,05, jadi Trend, S1, S2, dan S3 membawa sinyal yang berbeda.
 - **Ramalan Jul 2023 sampai Jun 2024:** antara 26,20 dan 27,54 °C, dengan puncak pada September 2023.
 - **Ramalan cenderung terlalu tinggi.** 21 dari 24 residu out-sample bernilai negatif (rata-rata −0,824 °C): ramalan cenderung di atas data aktual.
@@ -33,7 +41,7 @@ Halaman dibuka dengan ringkasan, lalu deretan tab untuk tiap tahap SSA.
 
 **Ringkasan (bagian atas halaman)**
 - Pita garis di bawah judul: satu garis per bulan dari Jul 2013 sampai Jun 2023, biru untuk bulan paling sejuk, krem untuk tengah, merah untuk paling hangat. Arahkan kursor ke garis untuk membaca bulan dan suhunya.
-- Baris angka: **Total observasi**, **In-sample / out-sample**, **Window L / K**, **MAPE out-sample**, **MAD (°C)**, **MSE**, **Varians trend**.
+- Baris angka: **Total observasi**, **In-sample / out-sample**, **Window L / K**, **MAPE out-sample**, **MAD (°C)**, **MSE**, **Energi tren (tanpa pemusatan)**.
 - **Aktual, rekonstruksi, dan ramalan 12 bulan**: abu-abu adalah suhu teramati, biru rekonstruksi SSA, garis oranye putus-putus ramalan.
 - **Temuan utama**: poin yang sama dengan di atas, dihitung dari hasil yang ditanam di halaman.
 
@@ -42,7 +50,7 @@ Halaman dibuka dengan ringkasan, lalu deretan tab untuk tiap tahap SSA.
 | Tab | Isi |
 | --- | --- |
 | **1 Embedding** | **Data aktual**, **Statistik deskriptif dan parameter**, dan pojok **Matriks lintasan (Hankel)**. Sel yang disorot menunjukkan bahwa satu anti-diagonal selalu bernilai sama. |
-| **2 SVD** | **Scree plot eigenvalue** (skala log dengan varians kumulatif), **Tabel eigenvalue (48 komponen)**, **Eigenvector 1D**, dan **Eigenvector 2D berpasangan**. Pasangan yang membentuk lingkaran atau poligon adalah komponen periodik. |
+| **2 SVD** | **Scree plot eigenvalue** (skala log dengan energi kumulatif), **Tabel eigenvalue (48 komponen)**, **Eigenvector 1D**, dan **Eigenvector 2D berpasangan**. Pasangan yang membentuk lingkaran atau poligon adalah komponen periodik. |
 | **3 Grouping** | **W-correlation antar grup**, **W-correlation komponen 1–10** (biru makin gelap = korelasi makin kuat), dan **Kontribusi tiap grup**. |
 | **4 Diagonal averaging** | **Komponen hasil grouping**, **Diagonal averaging vs aktual**, **Residu in-sample**, dan **Tabel lengkap hasil SSA** untuk seluruh 120 bulan. |
 | **Peramalan** | **Komponen ramalan 12 bulan**, tabel **Hasil peramalan**, dan **Koefisien LRF**. |
@@ -69,7 +77,7 @@ Lalu buka http://localhost:8000. Membuka `index.html` langsung juga bisa karena 
 
 ```r
 install.packages("Rssa")
-source("SSA.R")   # jendela pilih file terbuka: pilih DataUdaraJakarta.csv
+source("SSA.R")   # jalankan dari akar repositori
 ```
 
 `SSA.R` mencetak eigenvalue, W-correlation, rekonstruksi, koefisien LRF, ramalan, serta MAD / MSE / MAPE, dan menggambar plot aktual, rekonstruksi, dan ramalan.
@@ -89,7 +97,7 @@ source("SSA.R")   # jendela pilih file terbuka: pilih DataUdaraJakarta.csv
 
 Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) untuk riwayat perubahan per commit.
 
-Hasil disimpan di objek JavaScript `D` di dalam `index.html`. Kolom utama: `x` (aktual), `fit` (rekonstruksi), `fc` (ramalan), `ev` (eigenvalue), `U` (eigenvector), `lrr` (koefisien LRF), `wg` dan `wi` (matriks W-correlation), `oos`, `oosf`, dan `res` (aktual, ramalan, dan residu out-sample). Untuk menampilkan hasil baru, ganti objek ini dengan keluaran baru dari R.
+Hasil disimpan di objek JavaScript `D` di dalam `index.html`. Kolom utama: `x` (aktual), `fit` (rekonstruksi), `fc` (ramalan), `ev` (eigenvalue), `U` (eigenvector), `lrr` (koefisien LRF), `wg` dan `wi` (matriks W-correlation), `oos`, `oosf`, dan `res` (aktual, ramalan, dan residu out-sample). Untuk menampilkan hasil baru, ganti objek ini dengan keluaran baru dari R. Setiap periode latih (96 atau 120 bulan) menyimpan koefisien a dan deret x pasangannya per grup. Ramalan pertama adalah Σg aᵍᵀxᵍ.
 
 ## Keterbatasan
 

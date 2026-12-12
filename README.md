@@ -8,8 +8,16 @@ An interactive dashboard that decomposes and forecasts Jakarta's monthly air tem
 
 ## Key findings
 
-- **Accuracy on held-out data is good.** Trained on the first 96 months and tested on the last 24 (Jul 2021 to Jun 2023): MAPE 3.33%, MAD 0.888 °C, MSE 1.251.
-- **The series is almost all trend.** The first eigenvalue (trend) explains about 99.95% of the variance. Each of the three seasonal pairs explains less than 0.03%.
+- **Two simple baselines beat SSA on the held-out months.** Trained on the first 96 months and tested on the last 24 (Jul 2021 to Jun 2023), SSA gives MAPE 3.33%, MAD 0.888 °C and MSE 1.251. Repeating the last 12 training months and averaging each calendar month both have lower errors. All three methods use months 1–96 only, and bias is actual minus forecast:
+
+| Method | Bias (°C) | MAD (°C) | MAPE |
+|---|---:|---:|---:|
+| SSA | −0.824 | 0.888 | 3.33% |
+| Repeat the last 12 months | −0.156 | 0.449 | 1.68% |
+| Calendar-month mean | −0.111 | 0.357 | 1.34% |
+
+- **Energy, not variance.** The first eigenvalue represents 99.95% of the energy of the **uncentered trajectory matrix**, which is mostly the temperature level of about 27 °C. Centering the training series reduces this share to 19.33%.
+
 - **The groups separate cleanly.** The largest W-correlation between groups is about 0.05, so Trend, S1, S2 and S3 carry distinct signals.
 - **Forecast for Jul 2023 to Jun 2024:** between 26.20 and 27.54 °C, with the peak in September 2023.
 - **The forecast runs warm.** 21 of the 24 out-of-sample residuals are negative (mean −0.824 °C): the forecast tends to sit above the actual values.
@@ -33,7 +41,7 @@ The page opens with a summary, then a tab bar for the SSA stages.
 
 **Summary (top of the page)**
 - The stripe band under the title: one stripe per month from Jul 2013 to Jun 2023, blue for the coolest months, sand for the middle, red for the warmest. Hover a stripe to read the month and its temperature.
-- The figures row: **Observations**, **In-sample / out-of-sample**, **Window L / K**, **Out-of-sample MAPE**, **MAD (°C)**, **MSE**, **Trend variance**.
+- The figures row: **Observations**, **In-sample / out-of-sample**, **Window L / K**, **Out-of-sample MAPE**, **MAD (°C)**, **MSE**, **Trend energy (uncentered)**.
 - **Actual, reconstruction, and 12-month forecast**: grey is the observed temperature, blue the SSA reconstruction, the dashed orange line the forecast.
 - **Key findings**: the same points as above, computed from the embedded results.
 
@@ -42,7 +50,7 @@ The page opens with a summary, then a tab bar for the SSA stages.
 | Tab | What it shows |
 | --- | --- |
 | **1 Embedding** | **Actual data**, **Descriptive statistics and parameters**, and a corner of the **Trajectory (Hankel) matrix**. Highlighted cells show that every anti-diagonal holds the same value. |
-| **2 SVD** | **Eigenvalue scree plot** (log scale with cumulative variance), **Eigenvalue table (48 components)**, **1D eigenvectors**, and **Paired 2D eigenvectors**. A pair that traces a circle or polygon is a periodic component. |
+| **2 SVD** | **Eigenvalue scree plot** (log scale with cumulative energy), **Eigenvalue table (48 components)**, **1D eigenvectors**, and **Paired 2D eigenvectors**. A pair that traces a circle or polygon is a periodic component. |
 | **3 Grouping** | **W-correlation between groups**, **W-correlation of components 1–10** (darker blue = stronger correlation), and **Share of each group**. |
 | **4 Diagonal averaging** | **Grouped components**, **Diagonal averaging vs actual**, **In-sample residuals**, and the **Full SSA results table** for all 120 months. |
 | **Forecast** | **12-month forecast components**, the **Forecast** table, and the **LRF coefficients**. |
@@ -69,7 +77,7 @@ Then open http://localhost:8000. Opening `index.html` directly also works becaus
 
 ```r
 install.packages("Rssa")
-source("SSA.R")   # a file dialog opens: choose DataUdaraJakarta.csv
+source("SSA.R")   # run from the repository root
 ```
 
 `SSA.R` prints the eigenvalues, W-correlations, reconstruction, LRF coefficients, forecasts, and MAD / MSE / MAPE, and draws the actual, reconstruction and forecast plot.
@@ -89,7 +97,7 @@ source("SSA.R")   # a file dialog opens: choose DataUdaraJakarta.csv
 
 See [`CHANGELOG.md`](CHANGELOG.md) for the commit-by-commit change history.
 
-The results live in a JavaScript object `D` inside `index.html`. Main fields: `x` (actual), `fit` (reconstruction), `fc` (forecast), `ev` (eigenvalues), `U` (eigenvectors), `lrr` (LRF coefficients), `wg` and `wi` (W-correlation matrices), `oos`, `oosf` and `res` (out-of-sample actual, forecast and residuals). To show new results, replace this object with new output from R.
+The results live in a JavaScript object `D` inside `index.html`. Main fields: `x` (actual), `fit` (reconstruction), `fc` (forecast), `ev` (eigenvalues), `U` (eigenvectors), `lrr` (LRF coefficients), `wg` and `wi` (W-correlation matrices), `oos`, `oosf` and `res` (out-of-sample actual, forecast and residuals). To show new results, replace this object with new output from R. Each fit (96 or 120 months) stores coefficients a and matched observations x by group. The first forecast is Σg aᵍᵀxᵍ.
 
 ## Limitations
 

@@ -5,9 +5,20 @@ graphics.off()
 library(Rssa)
 
 # Load data
-data = read.csv(file.choose(), header = TRUE, sep =",")
-data
-data = data$Suhu.Udara...C.
+load_temperature <- function(path) {
+  raw <- read.csv(path, fileEncoding = "UTF-8-BOM", check.names = FALSE)
+  key <- gsub("[^A-Za-z]", "", names(raw))
+  if (sum(key == "SuhuUdaraC") != 1L || sum(key == "Tanggal") != 1L)
+    stop("Expected unique columns Tanggal and Suhu Udara (C)")
+  if (nrow(raw) != 120L) stop("Expected exactly 120 monthly rows")
+  dates <- as.Date(raw[[which(key == "Tanggal")]], "%d/%m/%Y")
+  if (!identical(dates, seq(as.Date("2013-07-01"), by = "month", length.out = 120)))
+    stop("Expected consecutive months July 2013 to June 2023")
+  values <- suppressWarnings(as.numeric(raw[[which(key == "SuhuUdaraC")]]))
+  if (!all(is.finite(values))) stop("Expected 120 finite numeric temperatures")
+  values
+}
+data <- load_temperature("DataUdaraJakarta.csv")
 n = length(data); n
 P = round(n*0.2, 0)
 insample = data[1:(n-P)]
@@ -44,6 +55,7 @@ e.value = eigen(trajectory)$values
 e.value
 
 total = sum(e.value)
+## Energy share of the uncentered trajectory matrix
 propv = e.value/total
 kumv = cumsum(propv)
 
@@ -79,10 +91,18 @@ diagonal.averaging = rowSums(komponen)
 diagonal.averaging
 
 # Linear Recurrent Formula (LRF)
-lrr.coef = lrr(S, groups = list(Trend = c(1), Season1 = c(2:3), Season2 = c(4:5), Season3 = c(6:7)), len = 12)
-lrr.coef1 = lrr.coef$Trend+lrr.coef$Season1 + lrr.coef$Season2 + lrr.coef$Season3
-lrr.coef1
-
+# Each group uses its own reconstructed series, oldest to newest.
+groups <- list(Trend = 1, Season1 = 2:3, Season2 = 4:5, Season3 = 6:7)
+recurrence <- function(fit, series, prediction) {
+  coefficients <- lrr(fit, groups = groups)
+  out <- lapply(names(groups), function(g) {
+    a <- as.numeric(coefficients[[g]])
+    x <- as.numeric(tail(series[[g]], length(a)))
+    stopifnot(abs(sum(a * x) - prediction[[g]][1]) < 1e-6)
+    list(a = a, x = x)
+  })
+  setNames(out, names(groups))
+}
 ## Recurrent Forecasting ##
 forecast = rforecast(S, groups = list(Trend = c(1), Season1 = c(2:3), Season2 = c(4:5), Season3 = c(6:7)), len = P)
 forecast
@@ -90,6 +110,14 @@ forecast
 hasil.forecast = as.matrix(forecast$Trend + forecast$Season1 + forecast$Season2 + forecast$Season3)
 hasil.forecast
 
+fit96 <- recurrence(S, r, forecast)
+# Test months 97:120 are never used to fit the two baselines.
+predictions <- cbind(SSA = as.numeric(hasil.forecast),
+                     seasonal = rep(tail(insample, 12), length.out = P),
+                     calendar = rep(rowMeans(matrix(insample, nrow = 12)), length.out = P))
+errors <- outsample - predictions
+print(rbind(bias = colMeans(errors), MAD = colMeans(abs(errors)),
+            MAPE = colMeans(abs(errors / outsample)) * 100))
 ## Forecast accuracy ##
 residu = outsample - hasil.forecast
 residu
@@ -110,6 +138,9 @@ forecast.complete = rforecast(S.complete, list(Trend = c(1), Season1 = c(2:3), S
 hasil.forecast.complete = as.matrix(forecast.complete$Trend + forecast.complete$Season1 + forecast.complete$Season2 + forecast.complete$Season3)
 hasil.forecast.complete
 
+fit120 <- recurrence(S.complete, r.complete, forecast.complete)
+print(sapply(list(fit96, fit120), function(fit)
+  sum(vapply(fit, function(g) sum(g$a * g$x), numeric(1)))))
 ## Plot
 # Complete actual data
 data.complete = as.matrix(data)
