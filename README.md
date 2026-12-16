@@ -1,6 +1,6 @@
 # Jakarta Air Temperature: Singular Spectrum Analysis
 
-**English** · [Bahasa Indonesia](README.id.md)
+**English** · [Bahasa Indonesia](docs/README.id.md)
 
 An interactive dashboard that decomposes and forecasts Jakarta's monthly air temperature (July 2013 to June 2023) with Singular Spectrum Analysis (SSA). It walks through the four SSA stages one tab at a time, then shows the 12-month forecast and how accurate the method was on data it had not seen.
 
@@ -26,14 +26,14 @@ An interactive dashboard that decomposes and forecasts Jakarta's monthly air tem
 
 | Item | Value |
 | --- | --- |
-| Data | Monthly air temperature, Jakarta, Jul 2013 to Jun 2023 (n = 120), `DataUdaraJakarta.csv` |
+| Data | Monthly air temperature, Jakarta, Jul 2013 to Jun 2023 (n = 120), `data/DataUdaraJakarta.csv` |
 | In-sample / out-of-sample | 96 months / 24 months (Jul 2021 to Jun 2023) |
 | Window length L / K | 48 / 49 |
 | Grouping | Trend = component 1, S1 = 2–3, S2 = 4–5, S3 = 6–7; components 8–10 treated as noise |
 | Forecast | 12 months (Jul 2023 to Jun 2024), recurrent forecasting with the Linear Recurrent Formula (LRF) on all 120 months |
 | Accuracy measures | MAD, MSE, MAPE on the 24 out-of-sample months |
 
-The analysis is computed in R with the [Rssa](https://cran.r-project.org/package=Rssa) package (`SSA.R`). Its results are embedded in `index.html`.
+The analysis is computed in R with the [Rssa](https://cran.r-project.org/package=Rssa) package (`analysis/SSA.R`). Its results are embedded in `index.html`.
 
 ## How to read the dashboard
 
@@ -80,7 +80,7 @@ install.packages("Rssa")
 source("SSA.R")   # run from the repository root
 ```
 
-`SSA.R` prints the eigenvalues, W-correlations, reconstruction, LRF coefficients, forecasts, and MAD / MSE / MAPE, and draws the actual, reconstruction and forecast plot.
+`analysis/SSA.R` prints the eigenvalues, W-correlations, reconstruction, LRF coefficients, forecasts, and MAD / MSE / MAPE, and draws the actual, reconstruction and forecast plot.
 
 ## Repository structure
 
@@ -95,7 +95,7 @@ source("SSA.R")   # run from the repository root
 └── CHANGELOG.id.md        # Change log (Bahasa Indonesia)
 ```
 
-See [`CHANGELOG.md`](CHANGELOG.md) for the commit-by-commit change history.
+See [`docs/CHANGELOG.md`](docs/CHANGELOG.md) for the commit-by-commit change history.
 
 The results live in a JavaScript object `D` inside `index.html`. Main fields: `x` (actual), `fit` (reconstruction), `fc` (forecast), `ev` (eigenvalues), `U` (eigenvectors), `lrr` (LRF coefficients), `wg` and `wi` (W-correlation matrices), `oos`, `oosf` and `res` (out-of-sample actual, forecast and residuals). To show new results, replace this object with new output from R. Each fit (96 or 120 months) stores coefficients a and matched observations x by group. The first forecast is Σg aᵍᵀxᵍ.
 

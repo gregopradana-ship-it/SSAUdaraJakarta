@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-12: Match SSA recurrences to their training periods](#2026-12-12-match-ssa-recurrences-to-their-training-periods)
+- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [`308827b` (2026-12-12): Match SSA recurrences to their training periods](#308827b-2026-12-12-match-ssa-recurrences-to-their-training-periods)
 - [`60ff873` · 2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#60ff873-2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
 - [`5d4d6ef` · 2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#5d4d6ef-2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
 - [`b5869c1` · 2026-12-06 — Add bilingual per-commit changelogs and link from READMEs](#b5869c1-2026-12-06-add-bilingual-per-commit-changelogs-and-link-from-readmes)
@@ -21,7 +22,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-12: Match SSA recurrences to their training periods
+## 2026-12-16: Manage files location
+
+Organized repository root files into `docs/` (`README.id.md`, changelogs), `data/` (`DataUdaraJakarta.csv`), `analysis/` (`SSA.R`), and `assets/` (`favicon.svg`), updating `index.html`, `analysis/SSA.R` data path resolution, and README links.
+
+### Changed files (8)
+
+- `M` `README.md` — Updated relative links and repository structure
+- `R` `SSA.R` -> `analysis/SSA.R` — Moved from `SSA.R` to `analysis/SSA.R`
+- `R` `favicon.svg` -> `assets/favicon.svg` — Moved from `favicon.svg` to `assets/favicon.svg`
+- `R` `DataUdaraJakarta.csv` -> `data/DataUdaraJakarta.csv` — Moved from `DataUdaraJakarta.csv` to `data/DataUdaraJakarta.csv`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Moved from `CHANGELOG.id.md` to `docs/CHANGELOG.id.md`
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Moved from `CHANGELOG.md` to `docs/CHANGELOG.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Moved from `README.id.md` to `docs/README.id.md`
+- `M` `index.html` — Updated asset, script, or document paths to the new locations
+
+---
+
+## `308827b` (2026-12-12): Match SSA recurrences to their training periods
 
 Each group uses its own reconstructed history. The forecast comparison uses a common 24-month holdout.
 

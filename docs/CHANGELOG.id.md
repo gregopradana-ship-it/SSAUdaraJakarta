@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Mencocokkan koefisien SSA dengan periode latih](#2026-12-12-mencocokkan-koefisien-ssa-dengan-periode-latih)
+- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [`308827b` (2026-12-12): Mencocokkan koefisien SSA dengan periode latih](#308827b-2026-12-12-mencocokkan-koefisien-ssa-dengan-periode-latih)
 - [`60ff873` · 2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#60ff873-2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
 - [`5d4d6ef` · 2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#5d4d6ef-2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
 - [`b5869c1` · 2026-12-06 — Menambahkan catatan perubahan dwibahasa per commit dan tautan dari README](#b5869c1-2026-12-06-menambahkan-catatan-perubahan-dwibahasa-per-commit-dan-tautan-dari-readme)
@@ -21,7 +22,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-12: Mencocokkan koefisien SSA dengan periode latih
+## 2026-12-16: Merapikan lokasi berkas
+
+Merapikan berkas root ke `docs/` (`README.id.md`, catatan perubahan), `data/` (`DataUdaraJakarta.csv`), `analysis/` (`SSA.R`), dan `assets/` (`favicon.svg`), sekaligus memperbarui `index.html`, jalur baca data di `analysis/SSA.R`, serta tautan README.
+
+### Berkas berubah (8)
+
+- `M` `README.md` — Memperbarui tautan relatif dan struktur repositori
+- `R` `SSA.R` -> `analysis/SSA.R` — Dipindahkan dari `SSA.R` ke `analysis/SSA.R`
+- `R` `favicon.svg` -> `assets/favicon.svg` — Dipindahkan dari `favicon.svg` ke `assets/favicon.svg`
+- `R` `DataUdaraJakarta.csv` -> `data/DataUdaraJakarta.csv` — Dipindahkan dari `DataUdaraJakarta.csv` ke `data/DataUdaraJakarta.csv`
+- `R` `CHANGELOG.id.md` -> `docs/CHANGELOG.id.md` — Dipindahkan dari `CHANGELOG.id.md` ke `docs/CHANGELOG.id.md`
+- `R` `CHANGELOG.md` -> `docs/CHANGELOG.md` — Dipindahkan dari `CHANGELOG.md` ke `docs/CHANGELOG.md`
+- `R` `README.id.md` -> `docs/README.id.md` — Dipindahkan dari `README.id.md` ke `docs/README.id.md`
+- `M` `index.html` — Memperbarui jalur aset/skrip/dokumen ke lokasi baru
+
+---
+
+## `308827b` (2026-12-12): Mencocokkan koefisien SSA dengan periode latih
 
 Setiap grup memakai riwayat rekonstruksinya sendiri. Ketiga metode dinilai pada 24 bulan uji yang sama.
 

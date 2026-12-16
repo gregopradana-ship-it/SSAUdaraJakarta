@@ -1,6 +1,6 @@
 # Suhu Udara Jakarta: Singular Spectrum Analysis
 
-[English](README.md) · **Bahasa Indonesia**
+[English](../README.md) · **Bahasa Indonesia**
 
 Dashboard interaktif yang menguraikan dan meramalkan suhu udara bulanan Jakarta (Juli 2013 sampai Juni 2023) dengan Singular Spectrum Analysis (SSA). Empat tahap SSA ditampilkan satu tab per tahap, lalu ramalan 12 bulan dan seberapa akurat metode ini pada data yang belum pernah dilihatnya.
 
@@ -26,14 +26,14 @@ Dashboard interaktif yang menguraikan dan meramalkan suhu udara bulanan Jakarta 
 
 | Item | Nilai |
 | --- | --- |
-| Data | Suhu udara bulanan Jakarta, Jul 2013 sampai Jun 2023 (n = 120), `DataUdaraJakarta.csv` |
+| Data | Suhu udara bulanan Jakarta, Jul 2013 sampai Jun 2023 (n = 120), `data/DataUdaraJakarta.csv` |
 | In-sample / out-sample | 96 bulan / 24 bulan (Jul 2021 sampai Jun 2023) |
 | Window length L / K | 48 / 49 |
 | Grouping | Trend = komponen 1, S1 = 2–3, S2 = 4–5, S3 = 6–7; komponen 8–10 dianggap noise |
 | Peramalan | 12 bulan (Jul 2023 sampai Jun 2024), recurrent forecasting dengan Linear Recurrent Formula (LRF) pada seluruh 120 bulan |
 | Ukuran akurasi | MAD, MSE, MAPE pada 24 bulan out-sample |
 
-Analisis dihitung di R dengan paket [Rssa](https://cran.r-project.org/package=Rssa) (`SSA.R`). Hasilnya ditanam di `index.html`.
+Analisis dihitung di R dengan paket [Rssa](https://cran.r-project.org/package=Rssa) (`analysis/SSA.R`). Hasilnya ditanam di `index.html`.
 
 ## Cara membaca dashboard
 
@@ -80,7 +80,7 @@ install.packages("Rssa")
 source("SSA.R")   # jalankan dari akar repositori
 ```
 
-`SSA.R` mencetak eigenvalue, W-correlation, rekonstruksi, koefisien LRF, ramalan, serta MAD / MSE / MAPE, dan menggambar plot aktual, rekonstruksi, dan ramalan.
+`analysis/SSA.R` mencetak eigenvalue, W-correlation, rekonstruksi, koefisien LRF, ramalan, serta MAD / MSE / MAPE, dan menggambar plot aktual, rekonstruksi, dan ramalan.
 
 ## Struktur repositori
 
@@ -95,7 +95,7 @@ source("SSA.R")   # jalankan dari akar repositori
 └── CHANGELOG.id.md        # Catatan perubahan (Bahasa Indonesia)
 ```
 
-Lihat [`CHANGELOG.id.md`](CHANGELOG.id.md) untuk riwayat perubahan per commit.
+Lihat [`docs/CHANGELOG.id.md`](CHANGELOG.id.md) untuk riwayat perubahan per commit.
 
 Hasil disimpan di objek JavaScript `D` di dalam `index.html`. Kolom utama: `x` (aktual), `fit` (rekonstruksi), `fc` (ramalan), `ev` (eigenvalue), `U` (eigenvector), `lrr` (koefisien LRF), `wg` dan `wi` (matriks W-correlation), `oos`, `oosf`, dan `res` (aktual, ramalan, dan residu out-sample). Untuk menampilkan hasil baru, ganti objek ini dengan keluaran baru dari R. Setiap periode latih (96 atau 120 bulan) menyimpan koefisien a dan deret x pasangannya per grup. Ramalan pertama adalah Σg aᵍᵀxᵍ.
 
