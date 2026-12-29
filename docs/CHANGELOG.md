@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-16: Manage files location](#2026-12-16-manage-files-location)
+- [2026-12-29: Redraw only the chart that changed](#2026-12-29-redraw-only-the-chart-that-changed)
+- [`35f96e4` (2026-12-16): Manage files location](#35f96e4-2026-12-16-manage-files-location)
 - [`308827b` (2026-12-12): Match SSA recurrences to their training periods](#308827b-2026-12-12-match-ssa-recurrences-to-their-training-periods)
 - [`60ff873` · 2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#60ff873-2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
 - [`5d4d6ef` · 2026-12-07 — Combine language and theme controls in frosted pill and overhaul changelogs](#5d4d6ef-2026-12-07-combine-language-and-theme-controls-in-frosted-pill-and-overhaul-changelogs)
@@ -22,7 +23,24 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-16: Manage files location
+## 2026-12-29: Redraw only the chart that changed
+
+Choosing one eigenvector pair or one LRF option destroyed and rebuilt all 12 charts.
+
+### What changed
+
+- **Component, pair and LRF choices (`index.html`):** each choice redraws only its own chart and table. The other charts keep their hidden series.
+- **Charts per tab (`index.html`):** charts are drawn when their tab opens. A new language or theme redraws the open tab first, and the others follow when they are opened. Opening a tab resizes only its own charts.
+
+### Changed files (3)
+
+- `M` `index.html` — draw charts by id and by tab
+- `M` `docs/CHANGELOG.id.md` — this entry in Indonesian, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+
+---
+
+## `35f96e4` (2026-12-16): Manage files location
 
 Organized repository root files into `docs/` (`README.id.md`, changelogs), `data/` (`DataUdaraJakarta.csv`), `analysis/` (`SSA.R`), and `assets/` (`favicon.svg`), updating `index.html`, `analysis/SSA.R` data path resolution, and README links.
 

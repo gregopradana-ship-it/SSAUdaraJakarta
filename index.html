@@ -283,42 +283,47 @@ const tbl=(id,h,rows)=>document.getElementById(id).innerHTML='<tr>'+h.map(x=>`<t
 const keys=['Trend','Season1','Season2','Season3'];
 const vg=[[1],[2,3],[4,5],[6,7],[8,9,10],[1,2,3,4,5,6,7,8,9,10]],pg=[[0,1],[1,2],[3,4],[5,6],[7,8]];
 const vn=()=>['Trend (1)','S1 (2–3)','S2 (4–5)','S3 (6–7)','Noise (8–10)',t('all')+' (1–10)'];
-function picker(id,names,get,set,lb){const e=document.getElementById(id),draw=()=>e.innerHTML=`<details class="dd"><summary>${lb}: <span class="cur">${names[get()]}</span></summary><div class="menu">${names.map((k,i)=>`<button data-i="${i}" class="${i==get()?'on':''}">${k}</button>`).join('')}</div></details>`;draw();e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;set(+b.dataset.i);draw();build()}}
+function picker(id,chart,names,get,set,lb){const e=document.getElementById(id),draw=()=>e.innerHTML=`<details class="dd"><summary>${lb}: <span class="cur">${names[get()]}</span></summary><div class="menu">${names.map((k,i)=>`<button data-i="${i}" class="${i==get()?'on':''}">${k}</button>`).join('')}</div></details>`;draw();e.onclick=ev=>{const b=ev.target.closest('button');if(!b)return;set(+b.dataset.i);draw();build([chart])}}
 function renderEV(){const on=(id,i)=>vis[id+'|'+i]!==false,row=k=>['EV'+k,f(Math.sqrt(D.ev[k-1]),2),f(D.ev[k-1],2),f(D.ev[k-1]/tot*100,3)+'%',f(D.cum[k-1]*100,3)+'%'],H=[t('vec'),t('sv'),t('ev'),t('prop'),t('cum')];
 tbl('ev1',H,vg[selv].filter((k,i)=>on('cv',i)).map(row));const a=pg[selp][0]+1,b=pg[selp][1]+1;
 tbl('ev2',H,[row(a),row(b),[`<b>${t('pairRow')}</b>`,'',f(D.ev[a-1]+D.ev[b-1],2),f((D.ev[a-1]+D.ev[b-1])/tot*100,3)+'%','']])}
-function build(){if(!hasChart){document.querySelectorAll('canvas').forEach(c=>{c.parentElement.innerHTML=`<p class="nochart">${t('noChart')}</p>`});return}charts.forEach(c=>c.destroy());charts=[];
+const panel=e=>e.closest('[role=tabpanel]');
+// Without a list, redraw the charts of the open tab; the other tabs get theirs when they open.
+function build(only){if(!hasChart){document.querySelectorAll('canvas').forEach(c=>{c.parentElement.innerHTML=`<p class="nochart">${t('noChart')}</p>`});return}const wanted=id=>only?only.includes(id):!panel(document.getElementById(id))?.hidden,add=(id,cfg)=>{if(wanted(id))charts.push(mk(id,cfg))};
+charts=charts.filter(c=>only&&!only.includes(c.$id)||c.destroy());
 const A=css('--blue'),S=css('--sky'),W=css('--warm'),TE=css('--teal'),R=css('--neg'),GR=css('--gray'),M=css('--mut'),G=css('--grid'),pal=[A,S,W,TE,'#7b5ea7','#c08a1e',M,GR,'#c2417a','#5a7d2b'],gc=[A,S,W,TE];
 let o=xt(ax(base(),25,29,1,t('temp')),t('month'),8);
-charts.push(mk('c1',{type:'line',data:{labels:L,datasets:[ln(t('actual'),pad(D.x,0,12),GR,{borderWidth:1.5}),ln(t('recon'),pad(D.fit,0,12),A),ln(t('fcast'),pad(D.fc,N),W,{borderDash:[6,4],borderWidth:2.5})]},options:o}));
+add('c1',{type:'line',data:{labels:L,datasets:[ln(t('actual'),pad(D.x,0,12),GR,{borderWidth:1.5}),ln(t('recon'),pad(D.fit,0,12),A),ln(t('fcast'),pad(D.fc,N),W,{borderDash:[6,4],borderWidth:2.5})]},options:o});
 o=xt(ax(base(),24,29,1,t('temp')),t('month'),8);
-charts.push(mk('cr',{type:'line',data:{labels:lab,datasets:[ln(t('temp'),D.x,A,{borderWidth:1.5})]},options:o}));
+add('cr',{type:'line',data:{labels:lab,datasets:[ln(t('temp'),D.x,A,{borderWidth:1.5})]},options:o});
 o=base();o.scales.y={type:'logarithmic',min:1,max:3e6,ticks:{color:M,callback:v=>[1,10,100,1e3,1e4,1e5,1e6].includes(v)?(v>=1e3?'10^'+Math.log10(v):v):''},grid:{color:G},title:{display:true,text:t('evlog'),color:M}};o.scales.y1={position:'right',min:.95,max:1,ticks:{color:M,stepSize:.01,callback:v=>(v*100).toFixed(0)+'%'},grid:{display:false},title:{display:true,text:t('cumv'),color:M}};o.scales.x.ticks.maxTicksLimit=15;
-const m=15;charts.push(mk('c2',{data:{labels:D.ev.slice(0,m).map((_,i)=>'λ'+(i+1)),datasets:[{type:'bar',label:'Eigenvalue',data:D.ev.slice(0,m),backgroundColor:D.ev.slice(0,m).map((_,i)=>i<7?A:css('--dim')),borderRadius:4},{type:'line',label:t('cum'),data:D.cum.slice(0,m),yAxisID:'y1',borderColor:W,backgroundColor:W,pointRadius:3,borderWidth:2}]},options:o}));
+const m=15;add('c2',{data:{labels:D.ev.slice(0,m).map((_,i)=>'λ'+(i+1)),datasets:[{type:'bar',label:'Eigenvalue',data:D.ev.slice(0,m),backgroundColor:D.ev.slice(0,m).map((_,i)=>i<7?A:css('--dim')),borderRadius:4},{type:'line',label:t('cum'),data:D.cum.slice(0,m),yAxisID:'y1',borderColor:W,backgroundColor:W,pointRadius:3,borderWidth:2}]},options:o});
 o=xt(ax(base(),-.4,.4,.2,t('vecv')),t('idx'),12);
-charts.push(mk('cv',{type:'line',data:{labels:[...Array(48).keys()].map(i=>i+1),datasets:vg[selv].map((k,i)=>ln('EV'+k,D.U[k-1],pal[i],{borderWidth:1.8}))},options:o}));
+add('cv',{type:'line',data:{labels:[...Array(48).keys()].map(i=>i+1),datasets:vg[selv].map((k,i)=>ln('EV'+k,D.U[k-1],pal[i],{borderWidth:1.8}))},options:o});
 o=base();o.interaction={mode:'nearest'};o.scales.x={type:'linear',min:-.4,max:.4,ticks:{color:M,stepSize:.2},grid:{color:G}};ax(o,-.4,.4,.2);
 const pp=pg[selp],pts=D.U[pp[0]].map((v,i)=>({x:v,y:D.U[pp[1]][i]}));
-charts.push(mk('cp',{type:'scatter',data:{datasets:[{label:t('points'),data:pts,showLine:false,backgroundColor:A,borderColor:A,pointRadius:3.5},{label:t('link'),data:pts,showLine:true,borderColor:S,backgroundColor:S,pointRadius:0,borderWidth:1}]},options:o}));
+add('cp',{type:'scatter',data:{datasets:[{label:t('points'),data:pts,showLine:false,backgroundColor:A,borderColor:A,pointRadius:3.5},{label:t('link'),data:pts,showLine:true,borderColor:S,backgroundColor:S,pointRadius:0,borderWidth:1}]},options:o});
 o=xt(ax(base(),-1.5,1.5,.5,t('seas')),t('month'),8);o.scales.y1={position:'right',min:26,max:27.5,ticks:{color:M,stepSize:.5},grid:{display:false},title:{display:true,text:t('trend'),color:M}};
-charts.push(mk('c3',{type:'line',data:{labels:lab.slice(0,96),datasets:keys.map((k,i)=>ln(k,D.comp[k],gc[i],i==0?{yAxisID:'y1',borderWidth:3}:{borderWidth:1.5}))},options:o}));
+add('c3',{type:'line',data:{labels:lab.slice(0,96),datasets:keys.map((k,i)=>ln(k,D.comp[k],gc[i],i==0?{yAxisID:'y1',borderWidth:3}:{borderWidth:1.5}))},options:o});
 o=xt(ax(base(),24,29,1,t('temp')),t('month'),8);
-charts.push(mk('cd',{type:'line',data:{labels:lab.slice(0,96),datasets:[ln(t('actual'),D.x.slice(0,96),GR,{borderWidth:1.2}),ln(t('diag'),D.fitin,A)]},options:o}));
+add('cd',{type:'line',data:{labels:lab.slice(0,96),datasets:[ln(t('actual'),D.x.slice(0,96),GR,{borderWidth:1.2}),ln(t('diag'),D.fitin,A)]},options:o});
 const bars=(id,labels,vals,lim,yr,pos,neg,xl,rad)=>{const o=xt(ax(base(),...yr),xl,lim);o.scales.x.stacked=o.scales.y.stacked=true;o.plugins.legend.display=false;
-charts.push(mk(id,{type:'bar',data:{labels,datasets:[{label:pos,data:vals.map(v=>v>=0?v:NA),backgroundColor:A,borderColor:A,borderRadius:rad},{label:neg,data:vals.map(v=>v<0?v:NA),backgroundColor:R,borderColor:R,borderRadius:rad}]},options:o}))};
+add(id,{type:'bar',data:{labels,datasets:[{label:pos,data:vals.map(v=>v>=0?v:NA),backgroundColor:A,borderColor:A,borderRadius:rad},{label:neg,data:vals.map(v=>v<0?v:NA),backgroundColor:R,borderColor:R,borderRadius:rad}]},options:o})};
 const ri=D.x.slice(0,96).map((v,i)=>+(v-D.fitin[i]).toFixed(3));
 bars('ci',lab.slice(0,96),ri,8,[-1,1,.25,t('resid')],t('posres'),t('negres'),t('month'),3);
 const lrN=document.getElementById('lrN'),lrG=document.getElementById('lrG');
-lrN.onchange=lrG.onchange=render;
+lrN.onchange=lrG.onchange=()=>build(['cl']);
+if (!only || only.includes('cl')) {
 const groups=D.lrr[lrN.value],{a,x}=groups[lrG.value];
 const parts=Object.values(groups).map(g=>g.a.reduce((s,v,i)=>s+v*g.x[i],0));
 document.getElementById('lrSum').textContent='Σg aᵍᵀxᵍ = '+parts.map(v=>'('+f(v,6)+')').join(' + ')+' = '+f(parts.reduce((s,x)=>s+x),5)+' °C';
 tbl('lrTable',['i',t('coef'),'x (°C)','a × x (°C)'],a.map((v,i)=>[i+1,f(v,9),f(x[i],9),f(v*x[i],9)]));
 bars('cl',a.map((_,i)=>i+1),a,12,[undefined,undefined,undefined,t('coef')],t('poscoef'),t('negcoef'),t('coefn'),3);
+}
 o=xt(ax(base(),-1.5,1.5,.5,t('seas')),t('month'),12);o.scales.y1={position:'right',min:Math.floor(Math.min(...D.fcc.Trend)*10)/10,max:Math.ceil(Math.max(...D.fcc.Trend)*10)/10,ticks:{color:M,stepSize:.1},grid:{display:false},title:{display:true,text:t('trend'),color:M}};
-charts.push(mk('cf',{type:'line',data:{labels:fl,datasets:keys.map((k,i)=>ln(k,D.fcc[k],gc[i],i==0?{yAxisID:'y1',borderWidth:3}:{}))},options:o}));
+add('cf',{type:'line',data:{labels:fl,datasets:keys.map((k,i)=>ln(k,D.fcc[k],gc[i],i==0?{yAxisID:'y1',borderWidth:3}:{}))},options:o});
 o=xt(ax(base(),25,29,1,t('temp')),t('month'),24);
-charts.push(mk('c4',{type:'line',data:{labels:lab.slice(96),datasets:[ln(t('actual'),D.oos,GR,{pointRadius:3}),ln(t('fcast'),D.oosf,W,{pointRadius:3,borderDash:[5,4]})]},options:o}));
+add('c4',{type:'line',data:{labels:lab.slice(96),datasets:[ln(t('actual'),D.oos,GR,{pointRadius:3}),ln(t('fcast'),D.oosf,W,{pointRadius:3,borderDash:[5,4]})]},options:o});
 bars('c5',lab.slice(96),D.res,24,[-2.5,1,.5,t('resid')],t('posres'),t('negres'),t('month'),4);
 renderEV()}
 function heat(){const hm=(id,mat,names)=>{document.getElementById(id).innerHTML='<tr><th></th>'+names.map(x=>`<th>${x}</th>`).join('')+'</tr>'+mat.map((r,i)=>`<tr><th>${names[i]}</th>`+r.map(v=>{const a=Math.min(Math.abs(v),1)*.85+.04;return `<td style="background:rgba(31,95,174,${a});color:${a>.5?'#fff':'inherit'}">${v.toFixed(2)}</td>`}).join('')+'</tr>').join('')};
@@ -346,15 +351,17 @@ const cc=['var(--blue)','var(--sky)','var(--warm)','var(--teal)'],sh=Object.entr
 document.getElementById('sh').innerHTML=sh.concat([[t('rest'),rest]]).map(([k,v],i)=>`<div class="cc"><div class="nm">${k}</div><div class="pc">${f(v,3)}%</div><div class="bar"><i style="width:${Math.max(v,1.5)}%;background:${cc[i]||'var(--gray)'}"></i></div></div>`).join('');
 const rm=D.res.reduce((a,b)=>a+b)/D.res.length,wm=Math.max(...D.wg.flatMap((r,i)=>r.filter((_,j)=>j!=i).map(Math.abs)));
 document.getElementById('in').innerHTML=t('find',{mape:f(D.mape),mad:f3(D.mad),mse:f3(D.mse),tr:f(D.shares.Trend),wm:f(wm,3),lo:f(Math.min(...D.fc)),hi:f(Math.max(...D.fc)),pk:fl[D.fc.indexOf(Math.max(...D.fc))],neg:D.res.filter(v=>v<0).length,P,rm:f3(rm)}).map(s=>`<li>${s}</li>`).join('');
-picker('tv',vn(),()=>selv,v=>{selv=v;for(const k in vis)if(k.startsWith('cv|'))delete vis[k]},t('comp'));picker('tp',pg.map(p=>`EV${p[0]+1} – EV${p[1]+1}`),()=>selp,v=>selp=v,t('pair'));
+picker('tv','cv',vn(),()=>selv,v=>{selv=v;for(const k in vis)if(k.startsWith('cv|'))delete vis[k]},t('comp'));picker('tp','cp',pg.map(p=>`EV${p[0]+1} – EV${p[1]+1}`),()=>selp,v=>selp=v,t('pair'));
 heat();stripes();build()}
 document.querySelector('[data-ta=langL]').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.l===lang)return;lang=b.dataset.l;try{localStorage.setItem('ssa-lang',lang)}catch(e){}render()};
 document.getElementById('th').onclick=()=>{const r=document.documentElement,b=document.getElementById('th'),isDark=r.dataset.theme==='dark';r.dataset.theme=isDark?'light':'dark';try{localStorage.setItem('ssa-theme',r.dataset.theme)}catch(e){}b.setAttribute('aria-pressed',String(!isDark));b.setAttribute('aria-label',t(!isDark?'lightL':'darkL'));b.title=t(!isDark?'lightL':'darkL');b.classList.remove('is-animating');void b.offsetWidth;b.classList.add('is-animating');build()};
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function show(id,focus,init){tabs.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.p).hidden=!on;if(on&&focus)b.focus()});if(!init)history.replaceState(null,'','#'+id);charts.forEach(c=>c.resize())}
+function show(id,focus,init){tabs.forEach(b=>{const on=b.dataset.p===id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById(b.dataset.p).hidden=!on;if(on&&focus)b.focus()});if(!init)history.replaceState(null,'','#'+id);const missing=[...document.getElementById(id).querySelectorAll('canvas')].map(c=>c.id).filter(c=>!charts.some(x=>x.$id===c));if(missing.length)build(missing);charts.forEach(c=>{if(panel(c.canvas)?.id===id)c.resize()})}
 const bar=document.querySelector('.tabbar');
 bar.onclick=e=>{const b=e.target.closest('[role=tab]');if(b)show(b.dataset.p)};
 bar.onkeydown=e=>{const i=tabs.findIndex(b=>b.getAttribute('aria-selected')==='true'),n=tabs.length,j={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:n-1}[e.key];if(j==null)return;e.preventDefault();show(tabs[(j+n)%n].dataset.p,true)};
+const initial=tabs.some(b=>'#'+b.dataset.p===location.hash)?location.hash.slice(1):'embedding';
+for(const b of tabs)document.getElementById(b.dataset.p).hidden=b.dataset.p!==initial;
 render();
-show(tabs.some(b=>'#'+b.dataset.p===location.hash)?location.hash.slice(1):'embedding',false,true);
+show(initial,false,true);
 </script></body></html>

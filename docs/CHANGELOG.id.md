@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-16: Merapikan lokasi berkas](#2026-12-16-merapikan-lokasi-berkas)
+- [2026-12-29: Gambar ulang hanya grafik yang berubah](#2026-12-29-gambar-ulang-hanya-grafik-yang-berubah)
+- [`35f96e4` (2026-12-16): Merapikan lokasi berkas](#35f96e4-2026-12-16-merapikan-lokasi-berkas)
 - [`308827b` (2026-12-12): Mencocokkan koefisien SSA dengan periode latih](#308827b-2026-12-12-mencocokkan-koefisien-ssa-dengan-periode-latih)
 - [`60ff873` · 2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#60ff873-2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
 - [`5d4d6ef` · 2026-12-07 — Menggabungkan kontrol bahasa dan tema dalam kapsul frosted serta memperbarui catatan perubahan](#5d4d6ef-2026-12-07-menggabungkan-kontrol-bahasa-dan-tema-dalam-kapsul-frosted-serta-memperbarui-catatan-perubahan)
@@ -22,7 +23,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-16: Merapikan lokasi berkas
+## 2026-12-29: Gambar ulang hanya grafik yang berubah
+
+Memilih satu pasangan eigenvector atau satu opsi LRF menghapus dan membuat ulang ke-12 grafik.
+
+### Ringkasan perubahan
+
+- **Pilihan komponen, pasangan, dan LRF (`index.html`):** tiap pilihan hanya menggambar ulang grafik dan tabelnya sendiri. Grafik lain mempertahankan seri yang disembunyikan.
+- **Grafik per tab (`index.html`):** grafik digambar saat tabnya dibuka. Bahasa atau tema baru menggambar ulang tab yang terbuka dulu, dan tab lain menyusul saat dibuka. Membuka tab hanya menyesuaikan ukuran grafiknya sendiri.
+
+### Berkas berubah (3)
+
+- `M` `index.html` — menggambar grafik menurut id dan tab
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini dalam bahasa Inggris, dan hash entri sebelumnya
+
+---
+
+## `35f96e4` (2026-12-16): Merapikan lokasi berkas
 
 Merapikan berkas root ke `docs/` (`README.id.md`, catatan perubahan), `data/` (`DataUdaraJakarta.csv`), `analysis/` (`SSA.R`), dan `assets/` (`favicon.svg`), sekaligus memperbarui `index.html`, jalur baca data di `analysis/SSA.R`, serta tautan README.
 
