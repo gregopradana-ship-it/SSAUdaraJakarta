@@ -86,6 +86,7 @@ source("SSA.R")   # jalankan dari akar repositori
 
 ```
 .
+├── tests/check_site.py    # membuka tiap halaman dan tab di Chrome; berjalan pada tiap push
 ├── index.html             # dashboard: HTML, CSS, JavaScript, dan hasil yang ditanam
 ├── SSA.R                  # analisis SSA di R (Rssa)
 ├── DataUdaraJakarta.csv   # suhu udara bulanan, Jul 2013 sampai Jun 2023

@@ -8,7 +8,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-29: Gambar ulang hanya grafik yang berubah](#2026-12-29-gambar-ulang-hanya-grafik-yang-berubah)
+- [2027-01-01: Periksa situs pada setiap push](#2027-01-01-periksa-situs-pada-setiap-push)
+- [`7fc5209` (2026-12-29): Gambar ulang hanya grafik yang berubah](#7fc5209-2026-12-29-gambar-ulang-hanya-grafik-yang-berubah)
 - [`35f96e4` (2026-12-16): Merapikan lokasi berkas](#35f96e4-2026-12-16-merapikan-lokasi-berkas)
 - [`308827b` (2026-12-12): Mencocokkan koefisien SSA dengan periode latih](#308827b-2026-12-12-mencocokkan-koefisien-ssa-dengan-periode-latih)
 - [`60ff873` · 2026-12-08 — Memperbaiki lompatan saat memuat dan cadangan Chart.js, menambahkan garis pemanasan, kursor, dan favicon](#60ff873-2026-12-08-memperbaiki-lompatan-saat-memuat-dan-cadangan-chartjs-menambahkan-garis-pemanasan-kursor-dan-favicon)
@@ -23,7 +24,27 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ---
 
-## 2026-12-29: Gambar ulang hanya grafik yang berubah
+## 2027-01-01: Periksa situs pada setiap push
+
+GitHub kini membuka situs pada setiap push dan pull request, lalu menandai commit bila ada yang rusak.
+
+### Ringkasan perubahan
+
+- **Pemeriksaan situs (`tests/check_site.py`):** membuka halaman pada lebar desktop dan ponsel lalu mengeklik setiap tab. Pemeriksaan berhenti bila ada galat skrip, berkas hilang, tautan mati di dalam situs, halaman kosong, atau halaman yang bergeser ke samping.
+- **Alur kerja (`.github/workflows/check.yml`):** menjalankan pemeriksaan. Cara penerbitan tidak berubah.
+
+### Berkas berubah (6)
+
+- `A` `.github/workflows/check.yml` — menjalankan pemeriksaan pada tiap push dan pull request
+- `M` `README.md` — mencantumkan pemeriksaan situs
+- `M` `docs/CHANGELOG.id.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/CHANGELOG.md` — entri ini, dan hash entri sebelumnya
+- `M` `docs/README.id.md` — mencantumkan pemeriksaan situs
+- `A` `tests/check_site.py` — membuka halaman dan tab di Chrome lalu melaporkan yang rusak
+
+---
+
+## `7fc5209` (2026-12-29): Gambar ulang hanya grafik yang berubah
 
 Memilih satu pasangan eigenvector atau satu opsi LRF menghapus dan membuat ulang ke-12 grafik.
 

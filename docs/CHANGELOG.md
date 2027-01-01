@@ -8,7 +8,8 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ## Contents
 
-- [2026-12-29: Redraw only the chart that changed](#2026-12-29-redraw-only-the-chart-that-changed)
+- [2027-01-01: Check the site on every push](#2027-01-01-check-the-site-on-every-push)
+- [`7fc5209` (2026-12-29): Redraw only the chart that changed](#7fc5209-2026-12-29-redraw-only-the-chart-that-changed)
 - [`35f96e4` (2026-12-16): Manage files location](#35f96e4-2026-12-16-manage-files-location)
 - [`308827b` (2026-12-12): Match SSA recurrences to their training periods](#308827b-2026-12-12-match-ssa-recurrences-to-their-training-periods)
 - [`60ff873` · 2026-12-08 — Fix load jump and Chart.js fallback, add warming stripes, cursor and favicon](#60ff873-2026-12-08-fix-load-jump-and-chartjs-fallback-add-warming-stripes-cursor-and-favicon)
@@ -23,7 +24,27 @@ Status legend: `A` Added · `M` Modified · `D` Deleted · `R` Renamed
 
 ---
 
-## 2026-12-29: Redraw only the chart that changed
+## 2027-01-01: Check the site on every push
+
+GitHub now opens the site on every push and pull request and marks the commit when something is broken.
+
+### What changed
+
+- **Site check (`tests/check_site.py`):** opens the pages at desktop and phone width and clicks every tab. It stops on script errors, missing files, dead links inside the site, empty pages and sideways scrolling.
+- **Workflow (`.github/workflows/check.yml`):** runs the check. Publishing itself is unchanged.
+
+### Changed files (6)
+
+- `A` `.github/workflows/check.yml` — run the checks on every push and pull request
+- `M` `README.md` — list the site check
+- `M` `docs/CHANGELOG.id.md` — this entry, and the hash of the previous one
+- `M` `docs/CHANGELOG.md` — this entry, and the hash of the previous one
+- `M` `docs/README.id.md` — list the site check
+- `A` `tests/check_site.py` — open pages and tabs in Chrome and report what is broken
+
+---
+
+## `7fc5209` (2026-12-29): Redraw only the chart that changed
 
 Choosing one eigenvector pair or one LRF option destroyed and rebuilt all 12 charts.
 

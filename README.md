@@ -86,6 +86,7 @@ source("SSA.R")   # run from the repository root
 
 ```
 .
+├── tests/check_site.py    # opens every page and tab in Chrome; runs on every push
 ├── index.html             # dashboard: HTML, CSS, JavaScript and the embedded results
 ├── SSA.R                  # SSA analysis in R (Rssa)
 ├── DataUdaraJakarta.csv   # monthly air temperature, Jul 2013 to Jun 2023
